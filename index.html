@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Print Cost Calculator</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#182d3e;background:#f0f4f7;color-scheme:light}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:32px 20px}
+    h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}p{line-height:1.6}.eyebrow{color:#086d69;font-weight:700;letter-spacing:.08em;font-size:.8rem}
+    .layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px}.card{background:white;border-radius:18px;padding:24px;box-shadow:0 5px 25px #1832480a}
+    h2{font-size:1.15rem;margin:0 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    label{display:block;font-size:.88rem;font-weight:600}input{width:100%;margin-top:7px;border:1px solid #aabac4;border-radius:8px;padding:11px;font:inherit}
+    input:focus{outline:3px solid #24a89e80;outline-offset:2px}.note{font-size:.85rem;color:#4e6473}.big{font-size:2.3rem;font-weight:750;margin:10px 0;color:#086d69;font-variant-numeric:tabular-nums}
+    dl{margin:24px 0}dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #e2e9ed}dd{margin:0;font-variant-numeric:tabular-nums}button{cursor:pointer;background:#086d69;color:white;padding:11px 18px;border:0;border-radius:8px;font:inherit}button:focus-visible{outline:3px solid #e69e36;outline-offset:3px}
+    #error{color:#a12222;min-height:1.5em}details{margin-top:20px;font-size:.9rem}summary{cursor:pointer}footer{font-size:.85rem;color:#4e6473;margin-top:25px}@media(max-width:740px){.layout{grid-template-columns:1fr}.card{padding:20px}}@media(max-width:380px){.fields{grid-template-columns:1fr}}@media print{button{display:none}body{background:white}.card{box-shadow:none;border:1px solid #ccc}.layout{grid-template-columns:1fr 1fr}main{padding:0}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">TOOLS FOR SMALL PRINT STUDIOS</div>
+  <h1>What does your print really cost?</h1>
+  <p>Include purge waste, electricity, machine time and finishing before setting a price. All amounts use one currency; the examples use Indian rupees.</p>
+  <noscript>This calculator needs JavaScript enabled.</noscript>
+  <div class="layout">
+    <section class="card" aria-labelledby="inputs-title"><h2 id="inputs-title">Your print</h2>
+    <form id="calculator"><div class="fields">
+      <label>Part + supports (g)<input name="partGrams" type="number" min="0" step="any" value="100" required></label>
+      <label>Extra purge / waste (g)<input name="purgeGrams" type="number" min="0" step="any" value="20" required></label>
+      <label>Filament price / kg<input name="pricePerKg" type="number" min="0" step="any" value="1000" required></label>
+      <label>Print duration (hours)<input name="hours" type="number" min="0" step="any" value="5" required></label>
+      <label>Average printer power (W)<input name="watts" type="number" min="0" step="any" value="150" required></label>
+      <label>Electricity price / kWh<input name="tariff" type="number" min="0" step="any" value="8" required></label>
+      <label>Machine allowance / hour<input name="machinePerHour" type="number" min="0" step="any" value="10" required></label>
+      <label>Failed attempts (%)<input name="failurePercent" type="number" min="0" max="99.99" step="any" value="10" required></label>
+      <label>Finishing time (hours)<input name="finishingHours" type="number" min="0" step="any" value="0.5" required></label>
+      <label>Labour price / hour<input name="labourPerHour" type="number" min="0" step="any" value="100" required></label>
+      <label>Packaging per order<input name="packaging" type="number" min="0" step="any" value="20" required></label>
+      <label>Target profit margin (%)<input name="marginPercent" type="number" min="0" max="99.99" step="any" value="30" required></label>
+    </div><p class="note">Use average measured power, not the rated peak. Avoid counting purge twice if it is already in your slicer's total.</p><button type="submit">Calculate estimate</button></form>
+    <p id="error" role="alert"></p></section>
+    <section class="card" aria-labelledby="results-title"><h2 id="results-title">Estimated selling price</h2>
+      <div id="results" aria-live="polite"><p class="big" id="quote">—</p><p class="note">Per successful print, before tax and shipping</p><dl id="breakdown"></dl></div>
+      <details><summary>How the calculation works</summary><p>Each print attempt includes material, power and machine allowance. Expected print cost = attempt cost ÷ (1 − failure rate). Finishing and packaging are added once. Selling price = total cost ÷ (1 − target margin).</p><p>Failures are assumed to consume a full attempt. Margin is profit as a percentage of the selling price. A 30% margin differs from a 30% markup.</p></details>
+      <p class="note">An estimate for planning. Add design work, payment fees, tax, delivery and any other costs separately.</p>
+    </section>
+  </div><footer>Open source · No accounts, tracking, uploads or external libraries.</footer>
+</main><script type="module" src="app.mjs"></script></body></html>
